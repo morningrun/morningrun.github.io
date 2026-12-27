@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="복사골마라톤클럽 통합 포털">
   <meta property="og:description" content="복사골 통합접수시스템 · 일요운동 출석부 · 토달 출석부 바로가기">
-  <meta property="og:image" content="https://morningrun.github.io/portal.png">
+  <meta property="og:image" content="https://morningrun.github.io/gate.png">
   <meta property="og:url" content="https://morningrun.github.io/">
 
   <meta name="theme-color" content="#eef2f6">
@@ -37,7 +37,7 @@
     }
     .header {
       text-align: center;
-      padding: 4px 0 12px;
+      padding: 4px 0 8px;
     }
     .header h1 {
       margin: 0;
@@ -47,11 +47,32 @@
       color: #0f172a;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
     }
-    .header p {
-      margin: 8px 0 0;
+
+    /* 오늘 날짜 및 인사 멘트 박스 */
+    .greeting-box {
+      margin: 14px auto 0;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #e2e8f0;
+      box-shadow:
+        0 4px 12px -4px rgba(15, 23, 42, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(6px);
+    }
+    .today-date {
+      margin: 0;
       font-size: 0.92rem;
-      color: #64748b;
+      font-weight: 700;
+      color: #1e40af;
+      letter-spacing: -0.01em;
+    }
+    .greeting-msg {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
       font-weight: 500;
+      color: #475569;
+      line-height: 1.45;
     }
 
     /* 입체 카드 공통 스타일 */
@@ -223,7 +244,12 @@
   <main class="wrap">
     <header class="header">
       <h1>복사골마라톤클럽 통합 포털</h1>
-      <p>원하시는 메뉴를 눌러 바로 이동하세요</p>
+
+      <!-- 실시간 날짜 + 인사 멘트 영역 -->
+      <div class="greeting-box">
+        <p class="today-date" id="todayDate"></p>
+        <p class="greeting-msg">좋은 하루 보내시고, 즐거운 달리기 생활 되세요! 🏃‍♂️</p>
+      </div>
     </header>
 
     <!-- 1. 복사골 통합접수시스템: 귀여운 체크 클립보드 -->
@@ -242,7 +268,7 @@
       </span>
     </a>
 
-    <!-- 2. 일요운동 출석부: 귀여운 일요일 스마일 햇님 -->
+    <!-- 2. 일요운동 출석부: 귀여운 일요일 햇님 -->
     <a class="menu-card sunday" href="https://morningrun.github.io/boksakol_sunday/">
       <div>
         <span class="tag">SUNDAY · 출석</span>
@@ -274,5 +300,19 @@
 
     <footer class="footer">© 복사골마라톤클럽</footer>
   </main>
+
+  <script>
+    (function () {
+      const now = new Date();
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const date = now.getDate();
+      const dayName = days[now.getDay()];
+
+      document.getElementById('todayDate').textContent =
+        `오늘은 ${year}년 ${month}월 ${date}일 ${dayName}요일입니다.`;
+    })();
+  </script>
 </body>
 </html>

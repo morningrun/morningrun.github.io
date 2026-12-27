@@ -11,88 +11,155 @@
   <meta property="og:image" content="https://morningrun.github.io/portal.png">
   <meta property="og:url" content="https://morningrun.github.io/">
 
-  <meta name="theme-color" content="#0b172a">
+  <meta name="theme-color" content="#f3f5f8">
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: #0b172a;
-      color: #f8fafc;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
       display: flex;
       justify-content: center;
-      padding: 24px 16px 40px;
+      padding: 36px 18px 48px;
+      -webkit-tap-highlight-color: transparent;
     }
     .wrap {
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
     .header {
       text-align: center;
-      padding: 6px 0 8px;
+      padding: 4px 0 12px;
     }
     .header h1 {
       margin: 0;
-      font-size: 1.45rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0f172a;
     }
     .header p {
-      margin: 6px 0 0;
-      font-size: 0.9rem;
-      color: #94a3b8;
+      margin: 8px 0 0;
+      font-size: 0.92rem;
+      color: #64748b;
+      font-weight: 500;
     }
+
+    /* 공통 카드 스타일 */
     .menu-card {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-decoration: none;
       color: inherit;
-      padding: 22px 20px;
-      border-radius: 18px;
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      transition: transform 0.14s ease, border-color 0.14s ease;
+      padding: 24px 22px 24px 26px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
-    .menu-card.sunday {
-      border-color: rgba(148, 163, 184, 0.3);
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    /* 왼쪽 포인트 바 */
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: var(--accent);
     }
-    .menu-card.todal {
-      border-color: rgba(148, 163, 184, 0.3);
-      background: linear-gradient(135deg, #172554 0%, #0f172a 100%);
+    .menu-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.1), 0 4px 8px -2px rgba(15, 23, 42, 0.04);
     }
     .menu-card:active {
       transform: scale(0.985);
-      border-color: #facc15;
     }
+
+    /* 메뉴별 고급 컬러 테마 */
+    .menu-card.total {
+      --accent: #2563eb;
+      --badge-bg: #eff6ff;
+      --badge-text: #1d4ed8;
+      --arrow-bg: #eff6ff;
+      --arrow-color: #2563eb;
+    }
+    .menu-card.sunday {
+      --accent: #d97706;
+      --badge-bg: #fffbeb;
+      --badge-text: #b45309;
+      --arrow-bg: #fffbeb;
+      --arrow-color: #d97706;
+    }
+    .menu-card.todal {
+      --accent: #059669;
+      --badge-bg: #ecfdf5;
+      --badge-text: #047857;
+      --arrow-bg: #ecfdf5;
+      --arrow-color: #059669;
+    }
+
     .tag {
       display: inline-block;
       font-size: 0.72rem;
-      font-weight: 800;
-      color: #facc15;
-      margin-bottom: 6px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      margin-bottom: 10px;
     }
     .title {
-      font-size: 1.25rem;
-      font-weight: 900;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
       line-height: 1.25;
     }
     .desc {
-      margin-top: 4px;
-      font-size: 0.86rem;
-      color: #cbd5e1;
+      margin-top: 5px;
+      font-size: 0.87rem;
+      color: #64748b;
+      font-weight: 500;
     }
+
+    /* 오른쪽 원형 화살표 */
     .arrow {
-      font-size: 1.4rem;
-      font-weight: 900;
-      color: #facc15;
-      margin-left: 12px;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--arrow-bg);
+      color: var(--arrow-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-left: 14px;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .menu-card:hover .arrow {
+      background: var(--accent);
+      color: #ffffff;
+      transform: translateX(2px);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #94a3b8;
     }
   </style>
 </head>
@@ -103,7 +170,7 @@
       <p>원하시는 메뉴를 눌러 바로 이동하세요</p>
     </header>
 
-    <a class="menu-card" href="https://morningrun.github.io/boksakol_TOTAL/">
+    <a class="menu-card total" href="https://morningrun.github.io/boksakol_TOTAL/">
       <div>
         <span class="tag">MAIN · 접수</span>
         <div class="title">복사골 통합접수시스템</div>
@@ -129,6 +196,8 @@
       </div>
       <span class="arrow">→</span>
     </a>
+
+    <footer class="footer">© 복사골마라톤클럽</footer>
   </main>
 </body>
 </html>

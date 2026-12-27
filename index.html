@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -19,9 +18,9 @@
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.08), transparent 42%),
-        radial-gradient(circle at 88% 92%, rgba(5, 150, 105, 0.07), transparent 42%),
-        linear-gradient(180deg, #f8fafc 0%, #e9eef5 100%);
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.06), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(5, 150, 105, 0.06), transparent 42%),
+        linear-gradient(180deg, #f8fafc 0%, #e6ecf2 100%);
       color: #0f172a;
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", Roboto, sans-serif;
       display: flex;
@@ -49,29 +48,30 @@
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
-    /* 오늘 날짜 및 인사 멘트 박스 (고급 마감 + 한 줄 고정) */
+    /* 상단 날짜 박스: 연한 회색 톤 입체 */
     .greeting-box {
       position: relative;
       margin: 14px auto 0;
       width: 100%;
       padding: 14px 18px 14px 20px;
       border-radius: 18px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.88) 100%);
-      border: 1px solid rgba(203, 213, 225, 0.85);
+      background: linear-gradient(155deg, #f8fafc 0%, #e5eaf0 100%);
+      border: 1px solid #cbd5e1;
       box-shadow:
-        0 10px 22px -12px rgba(15, 23, 42, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
+        0 10px 20px -12px rgba(15, 23, 42, 0.22),
+        0 2px 5px -1px rgba(15, 23, 42, 0.06),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -2px 0 rgba(100, 116, 139, 0.14);
       overflow: hidden;
     }
     .greeting-box::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 10px;
-      bottom: 10px;
-      width: 4px;
-      border-radius: 0 4px 4px 0;
-      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
     }
     .today-date {
       margin: 0;
@@ -98,7 +98,7 @@
       line-height: 1.45;
     }
 
-    /* 입체 카드 공통 스타일 */
+    /* 하부 3개 메뉴 카드: 선명한 컬러 입체 */
     .menu-card {
       position: relative;
       display: flex;
@@ -109,92 +109,94 @@
       padding: 22px 20px 22px 26px;
       border-radius: 22px;
       background: linear-gradient(145deg, #ffffff 0%, var(--card-tint) 100%);
-      border: 1px solid var(--card-border);
+      border: 1.5px solid var(--card-border);
       box-shadow:
-        0 16px 30px -14px var(--shadow-color),
-        0 4px 10px -3px rgba(15, 23, 42, 0.05),
+        0 18px 32px -12px var(--shadow-color),
+        0 6px 12px -3px rgba(15, 23, 42, 0.08),
         inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-        inset 0 -1.5px 0 rgba(15, 23, 42, 0.03);
+        inset 0 -3px 0 var(--bottom-bevel);
       overflow: hidden;
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
-    /* 왼쪽 입체 포인트 바 */
     .menu-card::before {
       content: "";
       position: absolute;
       left: 0;
       top: 0;
       bottom: 0;
-      width: 7px;
+      width: 8px;
       background: var(--accent-grad);
-      box-shadow: 2px 0 10px var(--bar-glow);
+      box-shadow: 2px 0 12px var(--bar-glow);
     }
-    /* 대각선 은은한 글로스 */
     .menu-card::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(120deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0) 42%);
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0) 45%);
       pointer-events: none;
     }
     .menu-card:hover {
       transform: translateY(-3px);
       border-color: var(--card-border-hover);
       box-shadow:
-        0 22px 36px -14px var(--shadow-hover),
-        0 8px 16px -4px rgba(15, 23, 42, 0.08),
-        inset 0 1.5px 0 rgba(255, 255, 255, 1);
+        0 24px 38px -12px var(--shadow-hover),
+        0 10px 18px -4px rgba(15, 23, 42, 0.1),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -3px 0 var(--bottom-bevel);
     }
     .menu-card:active {
       transform: translateY(1px) scale(0.99);
       box-shadow:
         0 8px 16px -6px var(--shadow-color),
-        inset 0 1px 3px rgba(15, 23, 42, 0.06);
+        inset 0 1px 3px rgba(15, 23, 42, 0.08);
     }
 
     /* 1. 복사골 통합접수시스템 (사파이어 블루) */
     .menu-card.total {
       --accent-grad: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
-      --card-tint: #eff6ff;
-      --card-border: #dbeafe;
-      --card-border-hover: #93c5fd;
-      --shadow-color: rgba(29, 78, 216, 0.16);
-      --shadow-hover: rgba(29, 78, 216, 0.24);
-      --bar-glow: rgba(37, 99, 235, 0.3);
-      --badge-bg: rgba(219, 234, 254, 0.95);
-      --badge-text: #1e40af;
-      --btn-grad: linear-gradient(145deg, #60a5fa 0%, #2563eb 100%);
-      --btn-shadow: rgba(37, 99, 235, 0.36);
+      --card-tint: #dbeafe;
+      --card-border: #93c5fd;
+      --card-border-hover: #60a5fa;
+      --bottom-bevel: rgba(29, 78, 216, 0.16);
+      --shadow-color: rgba(29, 78, 216, 0.24);
+      --shadow-hover: rgba(29, 78, 216, 0.34);
+      --bar-glow: rgba(37, 99, 235, 0.38);
+      --badge-bg: #bfdbfe;
+      --badge-text: #1e3a8a;
+      --btn-grad: linear-gradient(145deg, #60a5fa 0%, #1d4ed8 100%);
+      --btn-shadow: rgba(29, 78, 216, 0.44);
     }
 
     /* 2. 일요운동 출석부 (앰버 골드) */
     .menu-card.sunday {
       --accent-grad: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
-      --card-tint: #fffbeb;
-      --card-border: #fde68a;
-      --card-border-hover: #fcd34d;
-      --shadow-color: rgba(180, 83, 9, 0.15);
-      --shadow-hover: rgba(180, 83, 9, 0.24);
-      --bar-glow: rgba(217, 119, 6, 0.3);
-      --badge-bg: rgba(254, 243, 199, 0.95);
-      --badge-text: #92400e;
+      --card-tint: #fef3c7;
+      --card-border: #fcd34d;
+      --card-border-hover: #f59e0b;
+      --bottom-bevel: rgba(180, 83, 9, 0.16);
+      --shadow-color: rgba(180, 83, 9, 0.22);
+      --shadow-hover: rgba(180, 83, 9, 0.32);
+      --bar-glow: rgba(217, 119, 6, 0.38);
+      --badge-bg: #fde68a;
+      --badge-text: #78350f;
       --btn-grad: linear-gradient(145deg, #fbbf24 0%, #d97706 100%);
-      --btn-shadow: rgba(217, 119, 6, 0.36);
+      --btn-shadow: rgba(217, 119, 6, 0.44);
     }
 
     /* 3. 토달 출석부 (에메랄드 그린) */
     .menu-card.todal {
       --accent-grad: linear-gradient(180deg, #10b981 0%, #047857 100%);
-      --card-tint: #ecfdf5;
-      --card-border: #a7f3d0;
-      --card-border-hover: #6ee7b7;
-      --shadow-color: rgba(4, 120, 87, 0.15);
-      --shadow-hover: rgba(4, 120, 87, 0.24);
-      --bar-glow: rgba(5, 150, 105, 0.3);
-      --badge-bg: rgba(209, 250, 229, 0.95);
-      --badge-text: #065f46;
+      --card-tint: #d1fae5;
+      --card-border: #6ee7b7;
+      --card-border-hover: #34d399;
+      --bottom-bevel: rgba(4, 120, 87, 0.16);
+      --shadow-color: rgba(4, 120, 87, 0.22);
+      --shadow-hover: rgba(4, 120, 87, 0.32);
+      --bar-glow: rgba(5, 150, 105, 0.38);
+      --badge-bg: #a7f3d0;
+      --badge-text: #064e3b;
       --btn-grad: linear-gradient(145deg, #34d399 0%, #059669 100%);
-      --btn-shadow: rgba(5, 150, 105, 0.36);
+      --btn-shadow: rgba(5, 150, 105, 0.44);
     }
 
     .card-text {
@@ -210,7 +212,7 @@
       border-radius: 999px;
       background: var(--badge-bg);
       color: var(--badge-text);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.75);
       margin-bottom: 9px;
     }
     .title {
@@ -223,11 +225,10 @@
     .desc {
       margin-top: 5px;
       font-size: 0.86rem;
-      color: #475569;
+      color: #334155;
       font-weight: 500;
     }
 
-    /* 귀엽고 볼록한 둥근 아이콘 버튼 */
     .icon-btn {
       position: relative;
       z-index: 1;
@@ -242,9 +243,9 @@
       justify-content: center;
       margin-left: 14px;
       box-shadow:
-        0 8px 16px -3px var(--btn-shadow),
-        inset 0 2px 1px rgba(255, 255, 255, 0.5),
-        inset 0 -3px 2px rgba(0, 0, 0, 0.14);
+        0 9px 18px -3px var(--btn-shadow),
+        inset 0 2px 1px rgba(255, 255, 255, 0.52),
+        inset 0 -3px 2px rgba(0, 0, 0, 0.16);
       transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
     }
     .icon-btn svg {
@@ -274,14 +275,12 @@
     <header class="header">
       <h1>복사골마라톤클럽 통합 포털</h1>
 
-      <!-- 실시간 날짜 + 인사 멘트 영역 -->
       <div class="greeting-box">
         <p class="today-date" id="todayDate"></p>
         <p class="greeting-msg">건강하고 행복한 달리기 생활 되세요!</p>
       </div>
     </header>
 
-    <!-- 1. 복사골 통합접수시스템: 귀여운 체크 클립보드 -->
     <a class="menu-card total" href="https://morningrun.github.io/boksakol_TOTAL/">
       <div class="card-text">
         <span class="tag">MAIN · 접수</span>
@@ -297,7 +296,6 @@
       </span>
     </a>
 
-    <!-- 2. 일요운동 출석부: 귀여운 일요일 햇님 -->
     <a class="menu-card sunday" href="https://morningrun.github.io/boksakol_sunday/">
       <div class="card-text">
         <span class="tag">SUNDAY · 출석</span>
@@ -312,7 +310,6 @@
       </span>
     </a>
 
-    <!-- 3. 토달 출석부: 통통한 더블 러닝 화살표 -->
     <a class="menu-card todal" href="https://morningrun.github.io/saturday-attendance/">
       <div class="card-text">
         <span class="tag">SATURDAY · 출석</span>

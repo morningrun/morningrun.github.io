@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="복사골마라톤클럽 통합 포털">
   <meta property="og:description" content="복사골 통합접수시스템 · 일요운동 출석부 · 토달 출석부 바로가기">
-  <meta property="og:image" content="https://morningrun.github.io/gate-1.png">
+  <meta property="og:image" content="https://morningrun.github.io/gate.png">
   <meta property="og:url" content="https://morningrun.github.io/">
 
   <meta name="theme-color" content="#eef2f6">
@@ -51,9 +51,9 @@
     /* 오늘 날짜 및 인사 멘트 박스 */
     .greeting-box {
       margin: 14px auto 0;
-      padding: 12px 18px;
+      padding: 13px 18px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid #e2e8f0;
       box-shadow:
         0 4px 12px -4px rgba(15, 23, 42, 0.06),
@@ -63,14 +63,21 @@
     .today-date {
       margin: 0;
       font-size: 0.92rem;
-      font-weight: 700;
-      color: #1e40af;
+      font-weight: 600;
+      color: #0f172a;
       letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+    .date-highlight {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #1d4ed8;
+      margin: 0 2px;
     }
     .greeting-msg {
-      margin: 4px 0 0;
-      font-size: 0.88rem;
-      font-weight: 500;
+      margin: 5px 0 0;
+      font-size: 0.9rem;
+      font-weight: 600;
       color: #475569;
       line-height: 1.45;
     }
@@ -248,7 +255,7 @@
       <!-- 실시간 날짜 + 인사 멘트 영역 -->
       <div class="greeting-box">
         <p class="today-date" id="todayDate"></p>
-        <p class="greeting-msg">좋은 하루 보내시고, 즐거운 달리기 생활 되세요! 🏃‍♂️</p>
+        <p class="greeting-msg">건강하고 행복한 달리기 생활 되세요!</p>
       </div>
     </header>
 
@@ -310,8 +317,8 @@
       const date = now.getDate();
       const dayName = days[now.getDay()];
 
-      document.getElementById('todayDate').textContent =
-        `오늘은 ${year}년 ${month}월 ${date}일 ${dayName}요일입니다.`;
+      document.getElementById('todayDate').innerHTML =
+        `오늘은 <span class="date-highlight">${year}년 ${month}월 ${date}일 ${dayName}요일</span> 입니다`;
     })();
   </script>
 </body>

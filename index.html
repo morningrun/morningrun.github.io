@@ -4,121 +4,131 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>복사골마라톤클럽 통합 포털</title>
+
   <meta property="og:type" content="website">
   <meta property="og:title" content="복사골마라톤클럽 통합 포털">
-  <meta property="og:description" content="복사골 통합접수시스템, 토달 출석부, 일요운동 출석부 바로가기">
+  <meta property="og:description" content="복사골 통합접수시스템 · 일요운동 출석부 · 토달 출석부 바로가기">
+  <meta property="og:image" content="https://morningrun.github.io/portal.png">
+  <meta property="og:url" content="https://morningrun.github.io/">
+
+  <meta name="theme-color" content="#0b172a">
   <style>
     * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
       margin: 0;
-      padding: 18px 14px 36px;
-      color: #ffffff;
+      min-height: 100vh;
+      background: #0b172a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
     }
     .wrap {
-      max-width: 540px;
-      margin: 0 auto;
-    }
-    .hero-banner {
-      display: block;
-      position: relative;
       width: 100%;
-      border-radius: 18px;
-      overflow: hidden;
-      text-decoration: none;
-      color: #ffffff;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      margin-bottom: 14px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .hero-banner:active {
-      transform: scale(0.985);
-    }
-    .banner-art {
-      width: 100%;
-      padding: 26px 22px;
-      background:
-        radial-gradient(circle at 90% 15%, rgba(251, 191, 36, 0.35), transparent 45%),
-        radial-gradient(circle at 10% 85%, rgba(56, 189, 248, 0.32), transparent 50%),
-        linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
+      max-width: 520px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 14px;
     }
-    .banner-art.todal {
-      background:
-        radial-gradient(circle at 92% 20%, rgba(110, 231, 183, 0.35), transparent 45%),
-        linear-gradient(135deg, #047857 0%, #0f172a 100%);
+    .header {
+      text-align: center;
+      padding: 6px 0 8px;
     }
-    .banner-art.sunday {
-      background:
-        radial-gradient(circle at 92% 20%, rgba(253, 186, 116, 0.35), transparent 45%),
-        linear-gradient(135deg, #b45309 0%, #0f172a 100%);
-    }
-    .badge {
-      display: inline-block;
-      width: fit-content;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(4px);
-    }
-    .banner-title {
+    .header h1 {
+      margin: 0;
       font-size: 1.45rem;
       font-weight: 900;
-      letter-spacing: -0.5px;
-      line-height: 1.2;
-      margin-top: 4px;
+      letter-spacing: -0.02em;
     }
-    .banner-sub {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.86);
-      font-weight: 600;
+    .header p {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: #94a3b8;
     }
-    .banner-cta {
-      margin-top: 10px;
-      font-size: 0.84rem;
+    .menu-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      padding: 22px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .menu-card.sunday {
+      border-color: rgba(148, 163, 184, 0.3);
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    }
+    .menu-card.todal {
+      border-color: rgba(148, 163, 184, 0.3);
+      background: linear-gradient(135deg, #172554 0%, #0f172a 100%);
+    }
+    .menu-card:active {
+      transform: scale(0.985);
+      border-color: #facc15;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
       font-weight: 800;
-      color: #fde047;
+      color: #facc15;
+      margin-bottom: 6px;
+    }
+    .title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .desc {
+      margin-top: 4px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+    .arrow {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #facc15;
+      margin-left: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <!-- 1. 맨 상단: 복사골 통합접수시스템 -->
-    <a class="hero-banner" href="https://morningrun.github.io/boksakol_TOTAL/" aria-label="복사골 통합접수시스템 바로가기">
-      <div class="banner-art">
-        <span class="badge">MAIN · 접수</span>
-        <div class="banner-title">복사골 통합접수시스템</div>
-        <div class="banner-sub">대회·행사 참가 신청 및 통합 접수</div>
-        <div class="banner-cta">이미지 눌러 바로가기 →</div>
+  <main class="wrap">
+    <header class="header">
+      <h1>복사골마라톤클럽 통합 포털</h1>
+      <p>원하시는 메뉴를 눌러 바로 이동하세요</p>
+    </header>
+
+    <a class="menu-card" href="https://morningrun.github.io/boksakol_TOTAL/">
+      <div>
+        <span class="tag">MAIN · 접수</span>
+        <div class="title">복사골 통합접수시스템</div>
+        <div class="desc">대회 및 행사 통합 접수 바로가기</div>
       </div>
+      <span class="arrow">→</span>
     </a>
 
-    <!-- 2. 토달 출석부 -->
-    <a class="hero-banner" href="https://morningrun.github.io/saturday-attendance/" aria-label="토달 출석부 바로가기">
-      <div class="banner-art todal">
-        <span class="badge">SATURDAY · 출석</span>
-        <div class="banner-title">토달 출석부</div>
-        <div class="banner-sub">토요일 달리기 출석 및 월별·연도별 누적현황</div>
-        <div class="banner-cta">이미지 눌러 바로가기 →</div>
+    <a class="menu-card sunday" href="https://morningrun.github.io/boksakol_sunday/">
+      <div>
+        <span class="tag">SUNDAY · 출석</span>
+        <div class="title">일요운동 출석부</div>
+        <div class="desc">일요일 정기운동 출석 및 현황</div>
       </div>
+      <span class="arrow">→</span>
     </a>
 
-    <!-- 3. 일요운동 출석부 -->
-    <a class="hero-banner" href="https://morningrun.github.io/boksakol_sunday/" aria-label="일요운동 출석부 바로가기">
-      <div class="banner-art sunday">
-        <span class="badge">SUNDAY · 출석</span>
-        <div class="banner-title">일요운동 출석부</div>
-        <div class="banner-sub">일요일 정기운동 출석 및 월별·연도별 누적현황</div>
-        <div class="banner-cta">이미지 눌러 바로가기 →</div>
+    <a class="menu-card todal" href="https://morningrun.github.io/saturday-attendance/">
+      <div>
+        <span class="tag">SATURDAY · 출석</span>
+        <div class="title">토달 출석부</div>
+        <div class="desc">토요일 달리기 출석 및 누적현황</div>
       </div>
+      <span class="arrow">→</span>
     </a>
-  </div>
+  </main>
 </body>
 </html>

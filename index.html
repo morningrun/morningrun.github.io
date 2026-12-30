@@ -44,23 +44,13 @@
       text-align: center;
       padding: 0 0 2px;
     }
-    .header h1 {
-      margin: 0;
-      font-size: clamp(1.42rem, 5.8vw, 1.8rem);
-      font-weight: 850;
-      letter-spacing: -0.035em;
-      line-height: 1.2;
-      color: #0f172a;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
-    }
 
-    /* 상단 날짜 박스: 좌우 회색 그라데이션 입체 (슬림화) */
-    .greeting-box {
+    /* 상단 타이틀 박스: 좌우 회색 그라데이션 입체 */
+    .title-box {
       position: relative;
-      margin: 10px auto 0;
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 16px;
+      padding: 13px 16px;
+      border-radius: 18px;
       background: linear-gradient(
         90deg,
         #dce3ec 0%,
@@ -77,7 +67,7 @@
         inset 0 -2px 0 rgba(100, 116, 139, 0.14);
       overflow: hidden;
     }
-    .greeting-box::before {
+    .title-box::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -90,33 +80,41 @@
       );
       pointer-events: none;
     }
-    .today-date {
+    .title-box h1 {
       position: relative;
       z-index: 1;
       margin: 0;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: clamp(1.36rem, 5.5vw, 1.72rem);
+      font-weight: 850;
+      letter-spacing: -0.035em;
+      line-height: 1.25;
       color: #0f172a;
-      letter-spacing: -0.015em;
-      line-height: 1.35;
-      white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
     }
-    .date-highlight {
-      font-size: clamp(0.92rem, 3.4vw, 1.08rem);
-      font-weight: 800;
-      color: #1d4ed8;
-      margin: 0 2px;
-      white-space: nowrap;
-    }
+
     .greeting-msg {
-      position: relative;
-      z-index: 1;
-      margin: 4px 0 0;
-      font-size: 0.82rem;
+      margin: 9px 0 0;
+      font-size: 0.84rem;
       font-weight: 600;
       color: #475569;
       letter-spacing: -0.01em;
-      line-height: 1.35;
+      line-height: 1.38;
+    }
+    .today-date {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #0f172a;
+      letter-spacing: -0.015em;
+      line-height: 1.38;
+      white-space: nowrap;
+    }
+    .date-highlight {
+      font-size: clamp(0.88rem, 3.3vw, 1.02rem);
+      font-weight: 800;
+      color: #1d4ed8;
+      margin: 0 1px;
+      white-space: nowrap;
     }
 
     /* 하부 4개 메뉴 카드: 컴팩트한 입체 카드 */
@@ -310,12 +308,12 @@
 <body>
   <main class="wrap">
     <header class="header">
-      <h1>복사골마라톤클럽 통합 포털</h1>
-
-      <div class="greeting-box">
-        <p class="today-date" id="todayDate"></p>
-        <p class="greeting-msg">건강하고 행복한 달리기 생활이 있는 복사골입니다</p>
+      <div class="title-box">
+        <h1>복사골마라톤클럽 통합 포털</h1>
       </div>
+
+      <p class="greeting-msg">건강하고 행복한 달리기생활이 있는 복사골입니다</p>
+      <p class="today-date" id="todayDate"></p>
     </header>
 
     <a class="menu-card total" href="https://morningrun.github.io/boksakol_TOTAL/">
@@ -388,7 +386,7 @@
       const dayName = days[now.getDay()];
 
       document.getElementById('todayDate').innerHTML =
-        `<span class="date-highlight">[${year}년 ${month}월 ${date}일 ${dayName}요일]</span>`;
+        `오늘은 <span class="date-highlight">${year}년 ${month}월 ${date}일 ${dayName}요일</span> 입니다`;
     })();
   </script>
 </body>

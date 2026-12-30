@@ -49,7 +49,7 @@
     .title-box {
       position: relative;
       width: 100%;
-      padding: 13px 16px;
+      padding: 15px 16px;
       border-radius: 18px;
       background: linear-gradient(
         90deg,
@@ -84,20 +84,23 @@
       position: relative;
       z-index: 1;
       margin: 0;
-      font-size: clamp(1.36rem, 5.5vw, 1.72rem);
-      font-weight: 850;
-      letter-spacing: -0.035em;
-      line-height: 1.25;
-      color: #0f172a;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95);
+      font-size: clamp(1.56rem, 6.4vw, 2.04rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #0f296b 0%, #1d4ed8 52%, #2563eb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.92));
     }
 
     .greeting-msg {
       margin: 9px 0 0;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #475569;
-      letter-spacing: -0.01em;
+      font-size: clamp(0.92rem, 3.6vw, 1.02rem);
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.015em;
       line-height: 1.38;
     }
     .today-date {
@@ -312,7 +315,7 @@
         <h1>복사골마라톤클럽 통합 포털</h1>
       </div>
 
-      <p class="greeting-msg">건강하고 행복한 달리기생활이 있는 복사골입니다</p>
+      <p class="greeting-msg">건강하고 행복한 달리기 생활이 있는 복사골</p>
       <p class="today-date" id="todayDate"></p>
     </header>
 
